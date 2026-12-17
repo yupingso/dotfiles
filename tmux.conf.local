@@ -277,6 +277,9 @@ tmux_conf_copy_to_os_clipboard=false
 # increase history size
 #set -g history-limit 10000
 
+# tmux-256color does not exist in chroot, keep Oh my tmux! from selecting it
+set -g default-terminal "screen-256color" #!important
+
 # start with mouse mode enabled
 set -g mouse off
 
