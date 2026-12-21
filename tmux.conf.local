@@ -275,7 +275,22 @@ tmux_conf_copy_to_os_clipboard=false
 # this is the place to override or undo settings
 
 # increase history size
-#set -g history-limit 10000
+set -g history-limit 50000
+
+# start windows and panes numbering at 0
+set -g base-index 0
+setw -g pane-base-index 0
+bind 0 select-window -t :=0
+
+# do not renumber windows when a window is closed
+set -g renumber-windows off
+
+# drop the paste buffer bindings
+unbind b
+unbind p
+
+# save pane history to a file
+bind P command-prompt -p 'save history to file:' -I '' 'capture-pane -S - ; save-buffer %1 ; delete-buffer'
 
 # tmux-256color does not exist in chroot, keep Oh my tmux! from selecting it
 set -g default-terminal "screen-256color" #!important
@@ -310,7 +325,6 @@ set -g status-left '#[fg=#000000,bg=#{@status_left_bg},bold] #S #{?#{==:#{window
 # -- Tmux Plugin Manager -------------------------------------------------------
 
 # List of plugins
-set -g @plugin 'tmux-plugins/tpm'
 set -g @plugin 'tmux-plugins/tmux-sensible'
 
 # Other examples:
@@ -318,9 +332,6 @@ set -g @plugin 'tmux-plugins/tmux-sensible'
 # set -g @plugin 'github_username/plugin_name#branch'
 # set -g @plugin 'git@github.com:user/plugin'
 # set -g @plugin 'git@bitbucket.com:user/plugin'
-
-# Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
-run '~/.tmux/plugins/tpm/tpm'
 
 # Load work-specific tmux settings if cros-scripts is present
 if-shell '[ -f "$HOME/projects/cros-scripts/tmux/tmux.conf" ]' \
